@@ -169,6 +169,12 @@ dialog::backdrop{background:rgba(10,25,18,.5)}
 </main>
 <footer class="wrap mu center">© 2026 เทศบาลตำบลซาง อำเภอเชกา จังหวัดบึงกาฬ · สงวนลิขสิทธิ์</footer>
 
+<dialog id="dlgEm"><form id="ef" class="g" onsubmit="return false" autocomplete="on" novalidate>
+  <div class="full rh"><div><h2>เพิ่มอีเมลสำหรับกู้รหัสผ่าน</h2><div class="mu">ระบบจะส่งลิงก์ยืนยันไปที่อีเมลนี้ เมื่อกดยืนยันแล้ว <b>ให้เข้าสู่ระบบด้วยอีเมลนี้แทนชื่อผู้ใช้</b> และกด "ลืมรหัสผ่าน" ได้ทุกเมื่อ</div></div></div>
+  <div class="full fld"><label for="em1">อีเมล</label><div class="inp"><input id="em1" type="email" autocapitalize="none" autocomplete="email" placeholder="somchai@gmail.com"></div></div>
+  <div class="full fld"><label for="em0">รหัสผ่านปัจจุบัน (เพื่อยืนยันตัวตน)</label><div class="inp"><input id="em0" type="password" autocomplete="current-password"></div></div>
+  <div class="full err" id="emE" role="alert"></div><div class="full acts"><button id="emGo" type="button">ส่งลิงก์ยืนยัน</button><button class="s" type="button" data-a="cx">ยกเลิก</button></div>
+</form></dialog>
 <dialog id="dlgPw"><form id="pf" class="g" onsubmit="return false" autocomplete="on" novalidate>
   <div class="full rh"><div><h2>เปลี่ยนรหัสผ่าน</h2><div class="mu">กรอกรหัสผ่านเดิมเพื่อยืนยันตัวตน แล้วตั้งรหัสผ่านใหม่</div></div></div>
   <div class="full fld"><label for="pw0">รหัสผ่านเดิม</label><div class="inp"><input id="pw0" type="password" autocomplete="current-password"></div></div>
@@ -299,7 +305,7 @@ function head(){
   const m=M();let h='';
   if(m)h=`<span><b>${esc(m.name)}</b><br><span class="b ${canAp()?'ok':'gy'}">${roleName()}</span>${m.want&&!canAp()?' <span class="b wn">รอยืนยันสิทธิ์</span>':''}</span><button data-a="new"${canSend()?'':' disabled'}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ขอใช้รถ</button>`;
   else if(db&&uid)h='<button data-a="reg">ลงทะเบียนข้อมูลผู้ใช้</button>';
-  if(uid)h+='<button class="s" data-a="pw">เปลี่ยนรหัสผ่าน</button><button class="s" data-a="logout">ออกจากระบบ</button>';
+  if(uid){const cu=auth&&auth.currentUser;if(cu&&(cu.email||'').endsWith(UDOM))h+='<button class="s" data-a="em">เพิ่มอีเมลกู้รหัสผ่าน</button>';h+='<button class="s" data-a="pw">เปลี่ยนรหัสผ่าน</button><button class="s" data-a="logout">ออกจากระบบ</button>'}
   $('me').innerHTML=h;
   $('who').textContent=m?`ผู้ขอ: ${m.name} · ${m.dept} · โทร ${m.phone}`:'';
 }
@@ -509,6 +515,7 @@ document.addEventListener('click',async e=>{
   if(a){const k=a.dataset.a;
     if(k==='new')openNew();
     else if(k==='reg')$('dlgReg').showModal();
+    else if(k==='em'){$('em1').value='';$('em0').value='';$('emE').textContent='';$('dlgEm').showModal()}
     else if(k==='pw'){['pw0','pw1','pw2'].forEach(i=>$(i).value='');$('pwE').textContent='';$('dlgPw').showModal()}
     else if(k==='cx')a.closest('dialog').close();
     else if(k==='out'||k==='ret')openTrip(k,a.dataset.bid);
@@ -632,6 +639,22 @@ async function resetPw(){
   try{await auth.sendPasswordResetEmail(em.toLowerCase());$('lE').textContent='';msg('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว หากไม่พบให้ตรวจสอบในกล่องจดหมายขยะ',9000)}
   catch(x){$('lE').textContent=x.code==='auth/user-not-found'?'ไม่พบบัญชีที่ใช้อีเมลนี้':x.code==='auth/invalid-email'?'รูปแบบอีเมลไม่ถูกต้อง':AE[x.code]||'ส่งอีเมลไม่สำเร็จ กรุณาลองใหม่'}
 }
+$('emGo').onclick=async()=>{
+  const u=auth&&auth.currentUser,em=$('em1').value.trim().toLowerCase(),pw=$('em0').value,E=$('emE');E.textContent='';
+  if(!u||!u.email)return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return E.textContent='รูปแบบอีเมลไม่ถูกต้อง';
+  if(!pw)return E.textContent='กรุณากรอกรหัสผ่านปัจจุบัน';
+  $('emGo').disabled=true;
+  try{
+    await tmo(u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pw)));
+    await tmo(u.verifyBeforeUpdateEmail(em));
+    $('dlgEm').close();msg('ส่งลิงก์ยืนยันไปที่ '+em+' แล้ว กดลิงก์ในอีเมล (ดูในกล่องจดหมายขยะด้วย) จากนั้นเข้าสู่ระบบด้วยอีเมลนี้',12000);
+  }catch(x){
+    const c=(x&&x.code)||'';
+    E.textContent=/wrong-password|invalid-credential/.test(c)?'รหัสผ่านไม่ถูกต้อง':c==='auth/email-already-in-use'?'อีเมลนี้ถูกใช้กับบัญชีอื่นแล้ว':c==='auth/invalid-email'?'รูปแบบอีเมลไม่ถูกต้อง':c==='auth/too-many-requests'?'ลองหลายครั้งเกินไป กรุณารอสักครู่':(c==='timeout'||c==='auth/network-request-failed')?'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่':'ส่งลิงก์ไม่สำเร็จ ('+c+')';
+  }
+  $('emGo').disabled=false;
+};
 $('pwGo').onclick=async()=>{
   const u=auth&&auth.currentUser,o=$('pw0').value,n=$('pw1').value,E=$('pwE');E.textContent='';
   if(!u||!u.email)return;
