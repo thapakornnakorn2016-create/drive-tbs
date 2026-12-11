@@ -122,7 +122,7 @@ dialog::backdrop{background:rgba(10,25,18,.5)}
       <ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ดูรถว่างแต่ละวันได้ทันที</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ยื่นคำขอ ผ่านหัวหน้า ถึงนายก และติดตามสถานะออนไลน์</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>อนุมัติ บันทึกรับ-คืนรถ และดูรายงานในที่เดียว</li></ul></aside>
     <form id="lf" class="g" onsubmit="return false" novalidate>
       <div class="full rh"><span class="rbadge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span><div><h2 id="lT">เข้าสู่ระบบ</h2><div class="mu" id="lS">ใช้ชื่อผู้ใช้และรหัสผ่านของคุณ</div></div></div>
-      <div class="full"><label for="le">ชื่อผู้ใช้</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M4 8l8 5.5L20 8"/></svg><input id="le" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="เช่น somchai01" maxlength="60"></div></div>
+      <div class="full"><label for="le">ชื่อผู้ใช้ หรือ อีเมล</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M4 8l8 5.5L20 8"/></svg><input id="le" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="ชื่อผู้ใช้ หรือ อีเมล เช่น somchai@gmail.com" maxlength="60"></div></div>
       <div class="full hf"><label for="lp">รหัสผ่าน</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><input id="lp" type="password" autocomplete="current-password" placeholder="อย่างน้อย 6 ตัวอักษร"></div></div>
       <div class="full hf lUp" style="display:none"><label for="lp2">ยืนยันรหัสผ่าน</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><input id="lp2" type="password" autocomplete="new-password"></div></div>
       <div class="full lUp" style="display:none"><h3 style="margin:4px 0 0">ข้อมูลผู้ใช้งาน</h3></div>
@@ -614,12 +614,12 @@ $('go').onclick=async()=>{
 };
 
 const UDOM='@tbs-user.app';
-const toEm=u=>{u=u.trim();return u.includes('@')?u:u.toLowerCase()+UDOM};  // มี @ = อีเมลจริง (เช่นบัญชีผู้ดูแล)
-const AE={'auth/invalid-credential':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','auth/invalid-email':'รูปแบบชื่อผู้ใช้ไม่ถูกต้อง','auth/email-already-in-use':'ชื่อผู้ใช้นี้ถูกใช้แล้ว กรุณาเลือกชื่ออื่น','auth/weak-password':'รหัสผ่านสั้นเกินไป (อย่างน้อย 6 ตัวอักษร)','auth/too-many-requests':'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่','auth/network-request-failed':'เชื่อมต่ออินเทอร์เน็ตไม่ได้','auth/missing-password':'กรุณากรอกรหัสผ่าน'};
+const toEm=u=>{u=u.trim();return u.includes('@')?u.toLowerCase():u.toLowerCase()+UDOM};  // มี @ = อีเมลจริง (เช่นบัญชีผู้ดูแล)
+const AE={'auth/invalid-credential':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','auth/invalid-email':'รูปแบบชื่อผู้ใช้ไม่ถูกต้อง','auth/email-already-in-use':'ชื่อผู้ใช้/อีเมลนี้ถูกใช้แล้ว กรุณาใช้ค่าอื่น หรือกด "มีบัญชีแล้ว? เข้าสู่ระบบ"','auth/weak-password':'รหัสผ่านสั้นเกินไป (อย่างน้อย 6 ตัวอักษร)','auth/too-many-requests':'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่','auth/network-request-failed':'เชื่อมต่ออินเทอร์เน็ตไม่ได้','auth/missing-password':'กรุณากรอกรหัสผ่าน'};
 function setLmode(m){
   lmode=m;$('lE').textContent='';
   $('lT').textContent=m==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก';
-  $('lS').textContent=m==='in'?'ใช้ชื่อผู้ใช้และรหัสผ่านของคุณ':'ตั้งชื่อผู้ใช้ (a-z ตัวเลข . _ - 3–20 ตัว) แล้วกรอกข้อมูลครั้งเดียว';
+  $('lS').textContent=m==='in'?'ใช้ชื่อผู้ใช้หรืออีเมล และรหัสผ่านของคุณ':'สมัครด้วยอีเมล (แนะนำ ใช้ลืมรหัสผ่านได้) หรือตั้งชื่อผู้ใช้ (a-z ตัวเลข . _ - 3–20 ตัว) แล้วกรอกข้อมูลครั้งเดียว';
   $('lGo').textContent=m==='in'?'เข้าสู่ระบบ':'สมัครใช้งาน';
   $('lSw').textContent=m==='in'?'ยังไม่มีบัญชี? สมัครสมาชิก':'มีบัญชีแล้ว? เข้าสู่ระบบ';
   document.querySelectorAll('.lUp').forEach(e=>e.style.display=m==='up'?'':'none');$('lf').classList.toggle('up',m==='up');
@@ -627,10 +627,10 @@ function setLmode(m){
 }
 async function resetPw(){
   const em=$('le').value.trim();
-  if(!em){$('lE').textContent='กรอกชื่อผู้ใช้ก่อน แล้วกด "ลืมรหัสผ่าน"';return}
+  if(!em){$('lE').textContent='กรอกอีเมลที่ใช้สมัครก่อน แล้วกด "ลืมรหัสผ่าน"';return}
   if(!em.includes('@')){$('lE').textContent='บัญชีแบบชื่อผู้ใช้ไม่มีอีเมลสำหรับส่งลิงก์ ถ้าจำรหัสผ่านเดิมได้ ให้เข้าสู่ระบบแล้วกด "เปลี่ยนรหัสผ่าน" หากลืมแล้วกรุณาติดต่อผู้ดูแลระบบ';return}
-  try{await auth.sendPasswordResetEmail(em);$('lE').textContent='';msg('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว',6000)}
-  catch(x){$('lE').textContent=AE[x.code]||'ส่งอีเมลไม่สำเร็จ'}
+  try{await auth.sendPasswordResetEmail(em.toLowerCase());$('lE').textContent='';msg('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว หากไม่พบให้ตรวจสอบในกล่องจดหมายขยะ',9000)}
+  catch(x){$('lE').textContent=x.code==='auth/user-not-found'?'ไม่พบบัญชีที่ใช้อีเมลนี้':x.code==='auth/invalid-email'?'รูปแบบอีเมลไม่ถูกต้อง':AE[x.code]||'ส่งอีเมลไม่สำเร็จ กรุณาลองใหม่'}
 }
 $('pwGo').onclick=async()=>{
   const u=auth&&auth.currentUser,o=$('pw0').value,n=$('pw1').value,E=$('pwE');E.textContent='';
@@ -662,7 +662,8 @@ $('lGo').onclick=async()=>{
     $('lGo').disabled=false;return;
   }
   const m={name:$('sn').value.trim(),pos:$('sp').value.trim(),dept:$('sd').value.trim(),phone:$('st').value.replace(/[\s-]/g,'')};
-  if(!/^[a-zA-Z0-9._-]{3,20}$/.test(em))return bad('le','ชื่อผู้ใช้ต้องเป็น a-z ตัวเลข . _ - ยาว 3–20 ตัวอักษร');
+  if(em.includes('@')){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return bad('le','รูปแบบอีเมลไม่ถูกต้อง')}
+  else if(!/^[a-zA-Z0-9._-]{3,20}$/.test(em))return bad('le','ชื่อผู้ใช้ต้องเป็น a-z ตัวเลข . _ - ยาว 3–20 ตัวอักษร หรือใช้อีเมลแทนก็ได้');
   if(pw.length<6)return bad('lp','รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');
   if(pw!==$('lp2').value)return bad('lp2','รหัสผ่านทั้งสองช่องไม่ตรงกัน');
   if(!m.name)return bad('sn','กรุณากรอกชื่อ-นามสกุล');
@@ -672,7 +673,7 @@ $('lGo').onclick=async()=>{
   {const a=document.querySelector('input[name=acct2]:checked').value;m.want=a==='user'?'':a}m.at=new Date().toISOString();
   $('lGo').disabled=true;regBusy=true;
   try{
-    const c=await auth.createUserWithEmailAndPassword(toEm(em),pw);m.username=em.toLowerCase();
+    const c=await auth.createUserWithEmailAndPassword(toEm(em),pw);m.username=em.toLowerCase();if(em.includes('@'))m.email=em.toLowerCase();
     try{await firebase.firestore().doc('members/'+c.user.uid).set(m)}catch(x){msg('สร้างบัญชีแล้ว แต่บันทึกข้อมูลผู้ใช้ไม่สำเร็จ กรุณากรอกอีกครั้ง',6000)}
     regBusy=false;render();msg('สมัครใช้งานเรียบร้อย',5000);
   }catch(x){regBusy=false;$('lE').textContent=AE[x.code]||'สมัครไม่สำเร็จ กรุณาลองใหม่'}
