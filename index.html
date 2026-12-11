@@ -49,6 +49,15 @@ input,select,textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--
 button{font:inherit;border:0;border-radius:99px;padding:9px 18px;cursor:pointer;background:var(--pri);color:var(--onpri);font-weight:600}
 button.s{background:var(--gyb);color:var(--tx);padding:6px 14px;font-weight:500;font-size:.88rem;border-radius:99px}
 .i{width:1.15em;height:1.15em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}button.ib .i{width:20px;height:20px;vertical-align:middle}
+.um{position:relative}
+.um>button.ub{display:flex;align-items:center;gap:8px;background:var(--gyb);color:var(--tx);padding:5px 12px 5px 6px;border-radius:99px;font-weight:600;max-width:240px}
+.um .av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-size:.9rem}
+.um .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.um .mn{position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:250px;max-width:86vw;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.25);padding:8px;display:flex;flex-direction:column;gap:2px}
+.um .mi{padding:8px 10px 10px;border-bottom:1px solid var(--bd);margin-bottom:4px;font-size:.88rem;line-height:1.5}
+.um .mn button{background:none;color:var(--tx);text-align:left;padding:10px;border-radius:10px;font-weight:500;width:100%;font-size:.95rem}
+.um .mn button:hover{background:var(--gyb)}
+.um .mn button.dg{color:var(--no)}
 button.ib{width:38px;height:38px;padding:0;background:var(--gyb);color:var(--tx);font-size:1.1rem}
 button:disabled{opacity:.5;cursor:default}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -301,11 +310,17 @@ function msg(t,ms){
 document.addEventListener('close',()=>document.querySelectorAll('.dm').forEach(e=>{e.textContent=''}),true);
 function freeOn(d,t){const s=d+'T00:00',e=nextDay(d);return V.filter(v=>(!t||v.t===t)&&!rows.some(r=>r.vid===v.id&&act(r)&&r.start<e&&r.end>s)).length}
 
+let umOpen=false;
 function head(){
-  const m=M();let h='';
-  if(m)h=`<span><b>${esc(m.name)}</b><br><span class="b ${canAp()?'ok':'gy'}">${roleName()}</span>${m.want&&!canAp()?' <span class="b wn">รอยืนยันสิทธิ์</span>':''}</span><button data-a="new"${canSend()?'':' disabled'}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ขอใช้รถ</button>`;
+  const m=M(),cu=auth&&auth.currentUser;let h='';
+  if(m)h=`<button data-a="new"${canSend()?'':' disabled'}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ขอใช้รถ</button>`;
   else if(db&&uid)h='<button data-a="reg">ลงทะเบียนข้อมูลผู้ใช้</button>';
-  if(uid){const cu=auth&&auth.currentUser;if(cu&&(cu.email||'').endsWith(UDOM))h+='<button class="s" data-a="em">เพิ่มอีเมลกู้รหัสผ่าน</button>';h+='<button class="s" data-a="pw">เปลี่ยนรหัสผ่าน</button><button class="s" data-a="logout">ออกจากระบบ</button>'}
+  if(uid){
+    const nm=m?m.name:(cu&&cu.email?cu.email.replace(UDOM,''):'บัญชีของฉัน'),lid=cu&&cu.email?cu.email.replace(UDOM,''):'';
+    const info=m?`<b>${esc(m.name)}</b><br><span class="b ${canAp()?'ok':'gy'}">${roleName()}</span>${m.want&&!canAp()?' <span class="b wn">รอยืนยันสิทธิ์</span>':''}<br><span class="mu">${esc(m.pos||'')} · ${esc(m.dept||'')}<br>โทร ${esc(m.phone||'-')}</span><br><span class="mu">เข้าสู่ระบบด้วย: ${esc(lid)}</span>`:`<span class="mu">เข้าสู่ระบบด้วย: ${esc(lid)}<br>ยังไม่ได้ลงทะเบียนข้อมูลผู้ใช้</span>`;
+    h+=`<div class="um"><button class="ub" data-a="um" aria-haspopup="true" aria-expanded="${umOpen}"><span class="av">${esc((nm||'?').trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span><span aria-hidden="true">▾</span></button>`+
+    (umOpen?`<div class="mn" role="menu"><div class="mi">${info}</div>${m?'':'<button data-a="reg">ลงทะเบียนข้อมูลผู้ใช้</button>'}${cu&&(cu.email||'').endsWith(UDOM)?'<button data-a="em">เพิ่มอีเมลกู้รหัสผ่าน</button>':''}<button data-a="pw">เปลี่ยนรหัสผ่าน</button><button class="dg" data-a="logout">ออกจากระบบ</button></div>`:'')+`</div>`;
+  }
   $('me').innerHTML=h;
   $('who').textContent=m?`ผู้ขอ: ${m.name} · ${m.dept} · โทร ${m.phone}`:'';
 }
@@ -510,9 +525,12 @@ $('drv').addEventListener('change',syncForm);['dest','start'].forEach(i=>$(i).ad
 $('thm').onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark';try{localStorage.setItem('th',r.dataset.theme)}catch(x){}};
 try{const t=localStorage.getItem('th');if(t)document.documentElement.dataset.theme=t}catch(x){}
 
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&umOpen){umOpen=false;head()}});
 document.addEventListener('click',async e=>{
   const t=e.target,a=t.closest('[data-a]');
+  if(umOpen&&!(a&&a.dataset.a==='um')){umOpen=false;head()}
   if(a){const k=a.dataset.a;
+    if(k==='um'){umOpen=!umOpen;head();return}
     if(k==='new')openNew();
     else if(k==='reg')$('dlgReg').showModal();
     else if(k==='em'){$('em1').value='';$('em0').value='';$('emE').textContent='';$('dlgEm').showModal()}
@@ -704,7 +722,7 @@ $('lGo').onclick=async()=>{
 };
 $('lf').addEventListener('keydown',e=>{if(e.key==='Enter')$('lGo').click()});
 
-function stop(){unsubs.forEach(f=>{try{f()}catch(x){}});unsubs=[];clearTimeout(lt);db=null;uid=null;admin=false;mL=false;mem={};roles={};rows=[];askedReg=false;tab='list'}
+function stop(){umOpen=false;unsubs.forEach(f=>{try{f()}catch(x){}});unsubs=[];clearTimeout(lt);db=null;uid=null;admin=false;mL=false;mem={};roles={};rows=[];askedReg=false;tab='list'}
 function start(u){
   stop();
   uid=u.uid;db=firebase.firestore();
