@@ -99,8 +99,10 @@ button:disabled{opacity:.5;cursor:default}
 h3{font-size:.95rem;margin:14px 0 4px}
 dialog{border:0;border-radius:18px;padding:18px;width:min(560px,94vw);box-sizing:border-box;background:var(--card);color:var(--tx);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(10,25,18,.5)}
-#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:90%;z-index:2000}
+#msg{position:fixed;inset:auto auto calc(16px + env(safe-area-inset-bottom,0px)) 50%;margin:0;border:0;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:90%;z-index:2000}
 #msg:empty{display:none}
+.inp select{border:0;background:transparent;padding:11px 0;outline:0;box-shadow:none;border-radius:0}
+.dm{font-size:.9rem;font-weight:600;color:var(--no)}.dm:empty{display:none}
 </style>
 </head>
 <body>
@@ -117,20 +119,21 @@ dialog::backdrop{background:rgba(10,25,18,.5)}
   <section id="login" class="card hide lg">
     <aside class="lbrand"><img id="lLogo" alt="" width="84" height="84">
       <h2>ระบบขอใช้รถส่วนกลาง</h2><div class="lsub">เทศบาลตำบลซาง · อ.เชกา จ.บึงกาฬ</div>
-      <ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ดูรถว่างแต่ละวันได้ทันที</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ยื่นคำขอและติดตามสถานะออนไลน์</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>อนุมัติ บันทึกรับ-คืนรถ และดูรายงานในที่เดียว</li></ul></aside>
+      <ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ดูรถว่างแต่ละวันได้ทันที</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ยื่นคำขอ ผ่านหัวหน้า ถึงนายก และติดตามสถานะออนไลน์</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>อนุมัติ บันทึกรับ-คืนรถ และดูรายงานในที่เดียว</li></ul></aside>
     <form id="lf" class="g" onsubmit="return false" novalidate>
-      <div class="full rh"><span class="rbadge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span><div><h2 id="lT">เข้าสู่ระบบ</h2><div class="mu" id="lS">ใช้อีเมลและรหัสผ่านของคุณ</div></div></div>
-      <div class="full"><label for="le">อีเมล</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M4 8l8 5.5L20 8"/></svg><input id="le" type="email" autocomplete="email" placeholder="name@example.com"></div></div>
+      <div class="full rh"><span class="rbadge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span><div><h2 id="lT">เข้าสู่ระบบ</h2><div class="mu" id="lS">ใช้ชื่อผู้ใช้และรหัสผ่านของคุณ</div></div></div>
+      <div class="full"><label for="le">ชื่อผู้ใช้</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M4 8l8 5.5L20 8"/></svg><input id="le" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="เช่น somchai01" maxlength="60"></div></div>
       <div class="full hf"><label for="lp">รหัสผ่าน</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><input id="lp" type="password" autocomplete="current-password" placeholder="อย่างน้อย 6 ตัวอักษร"></div></div>
       <div class="full hf lUp" style="display:none"><label for="lp2">ยืนยันรหัสผ่าน</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><input id="lp2" type="password" autocomplete="new-password"></div></div>
       <div class="full lUp" style="display:none"><h3 style="margin:4px 0 0">ข้อมูลผู้ใช้งาน</h3></div>
       <div class="full hf lUp" style="display:none"><label for="sn">ชื่อ-นามสกุล</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg><input id="sn" autocomplete="name" placeholder="เช่น สมชาย ใจดี" maxlength="80"></div></div>
       <div class="hf lUp" style="display:none"><label for="sp">ตำแหน่ง</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="3"/><path d="M9 7V5.5h6V7M3.5 12.5h17"/></svg><input id="sp" autocomplete="organization-title" placeholder="เช่น นักวิชาการ" maxlength="80"></div></div>
-      <div class="hf lUp" style="display:none"><label for="sd">กอง / ส่วน / ฝ่าย</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16M6 20.5V6.5L12 4l6 2.5v14M9.5 10h1M13.5 10h1M9.5 14h1M13.5 14h1"/></svg><input id="sd" list="deptL" placeholder="เช่น สำนักปลัด" maxlength="80"></div></div>
+      <div class="hf lUp" style="display:none"><label for="sd">กอง / ส่วน / ฝ่าย</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16M6 20.5V6.5L12 4l6 2.5v14M9.5 10h1M13.5 10h1M9.5 14h1M13.5 14h1"/></svg><select id="sd"></select></div></div>
       <div class="full hf lUp" style="display:none"><label for="st">เบอร์โทรติดต่อ</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 5.7 5.7l1.3-2 4 1.5v3c0 1-.8 2-2 2A15 15 0 0 1 4.5 6c0-1.2 1-2 2-2z"/></svg><input id="st" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0812345678" maxlength="12"></div></div>
       <div class="full lUp" id="sAcct" style="display:none"><label>ประเภทบัญชี</label>
         <label class="opt"><input type="radio" name="acct2" value="user" checked><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>ผู้ใช้งาน</b><br><span class="mu">ยื่นคำขอใช้รถและติดตามสถานะ</span></span></label>
-        <label class="opt"><input type="radio" name="acct2" value="approver"><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>ผู้อนุมัติ</b><br><span class="mu">พิจารณาอนุมัติ/ไม่อนุมัติคำขอ ต้องให้ผู้ดูแลระบบยืนยันสิทธิ์ก่อน</span></span></label></div>
+        <label class="opt"><input type="radio" name="acct2" value="head"><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>หัวหน้า</b><br><span class="mu">เห็นชอบคำขอของส่วน/กองตนเอง แล้วส่งต่อนายก ต้องให้ผู้ดูแลระบบยืนยันสิทธิ์ก่อน</span></span></label>
+        <label class="opt"><input type="radio" name="acct2" value="mayor"><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>นายก</b><br><span class="mu">อนุมัติ/ไม่อนุมัติขั้นสุดท้าย ต้องให้ผู้ดูแลระบบยืนยันสิทธิ์ก่อน</span></span></label></div>
       <div class="full err" id="lE"></div>
       <div class="full acts" style="margin-top:0"><button id="lGo" type="button">เข้าสู่ระบบ</button></div>
       <div class="full mu" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><a href="#" data-a="lmode" id="lSw">ยังไม่มีบัญชี? สมัครสมาชิก</a><a href="#" data-a="lreset">ลืมรหัสผ่าน</a></div>
@@ -170,15 +173,15 @@ dialog::backdrop{background:rgba(10,25,18,.5)}
   <div class="full rh"><span class="rbadge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.8 7.5-7 9-4.2-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span><div><h2>สมัครใช้งานระบบ</h2><div class="mu">ลงทะเบียนครั้งเดียว ใช้บัญชีที่เข้าสู่ระบบอยู่ในขณะนี้เป็นตัวยืนยันตัวตน</div></div></div>
   <div class="fld"><label for="rn">ชื่อ-นามสกุล</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg><input id="rn" name="name" autocomplete="name" placeholder="เช่น สมชาย ใจดี" maxlength="80" required></div></div>
   <div class="fld"><label for="rp">ตำแหน่ง</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="3"/><path d="M9 7V5.5h6V7M3.5 12.5h17"/></svg><input id="rp" name="pos" autocomplete="organization-title" placeholder="เช่น นักวิเคราะห์นโยบายและแผน" maxlength="80" required></div></div>
-  <div class="fld"><label for="rd">กอง / ส่วน / ฝ่าย</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16M6 20.5V6.5L12 4l6 2.5v14M9.5 10h1M13.5 10h1M9.5 14h1M13.5 14h1"/></svg><input id="rd" name="dept" list="deptL" placeholder="เช่น สำนักปลัด" maxlength="80" required></div>
-    <datalist id="deptL"><option value="สำนักปลัด"><option value="กองคลัง"><option value="กองช่าง"><option value="กองการศึกษา ศาสนาและวัฒนธรรม"><option value="กองสาธารณสุขและสิ่งแวดล้อม"><option value="กองสวัสดิการสังคม"><option value="หน่วยตรวจสอบภายใน"></datalist></div>
+  <div class="fld"><label for="rd">กอง / ส่วน / ฝ่าย</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16M6 20.5V6.5L12 4l6 2.5v14M9.5 10h1M13.5 10h1M9.5 14h1M13.5 14h1"/></svg><select id="rd" name="dept" required></select></div></div>
   <div class="fld"><label for="rt">เบอร์โทรติดต่อ</label><div class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 5.7 5.7l1.3-2 4 1.5v3c0 1-.8 2-2 2A15 15 0 0 1 4.5 6c0-1.2 1-2 2-2z"/></svg><input id="rt" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0812345678" maxlength="12" required></div><div class="err" id="rtE"></div></div>
   <div class="full"><label>ประเภทบัญชี</label>
     <label class="opt"><input type="radio" name="acct" value="user" checked><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>ผู้ใช้งาน</b><br><span class="mu">ยื่นคำขอใช้รถและติดตามสถานะ</span></span></label>
-    <label class="opt"><input type="radio" name="acct" value="approver"><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>ผู้อนุมัติ</b><br><span class="mu">พิจารณาอนุมัติ/ไม่อนุมัติคำขอ ต้องให้ผู้ดูแลระบบยืนยันสิทธิ์ก่อน</span></span></label>
-    <div class="mu" id="apN" style="display:none">หลังสมัคร คุณจะใช้งานในฐานะผู้ใช้งานก่อน จนกว่าผู้ดูแลระบบจะยืนยันสิทธิ์ผู้อนุมัติ</div>
+    <label class="opt"><input type="radio" name="acct" value="head"><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>หัวหน้า</b><br><span class="mu">เห็นชอบคำขอของส่วน/กองตนเอง แล้วส่งต่อนายก ต้องให้ผู้ดูแลระบบยืนยันสิทธิ์ก่อน</span></span></label>
+        <label class="opt"><input type="radio" name="acct" value="mayor"><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>นายก</b><br><span class="mu">อนุมัติ/ไม่อนุมัติขั้นสุดท้าย ต้องให้ผู้ดูแลระบบยืนยันสิทธิ์ก่อน</span></span></label>
+    <div class="mu" id="apN" style="display:none">หลังสมัคร คุณจะใช้งานในฐานะผู้ใช้งานก่อน จนกว่าผู้ดูแลระบบจะยืนยันสิทธิ์หัวหน้า/นายก</div>
   </div>
-  <div class="full acts"><button id="regGo" type="button">สมัครใช้งาน</button><button class="s" type="button" data-a="cx">ยกเลิก</button></div>
+  <div class="full err dm" role="alert"></div><div class="full acts"><button id="regGo" type="button">สมัครใช้งาน</button><button class="s" type="button" data-a="cx">ยกเลิก</button></div>
 </form></dialog>
 
 <dialog id="dlgNew"><form id="f" class="g" onsubmit="return false">
@@ -192,10 +195,11 @@ dialog::backdrop{background:rgba(10,25,18,.5)}
   <div class="full"><label for="dest">สถานที่ปลายทาง</label><input id="dest" required></div>
   <div class="full"><label for="purpose">วัตถุประสงค์การใช้รถ</label><textarea id="purpose" rows="2" required></textarea></div>
   <div class="full"><div class="note in" id="cpN" style="display:none"></div></div>
+  <div class="full"><div class="note in" id="flowN"></div></div>
   <div class="full"><label class="cb"><input type="checkbox" id="urg"><span><b>เร่งด่วน/ฉุกเฉิน</b> — ข้ามเงื่อนไขการขอล่วงหน้า และผู้อนุมัติจะเห็นก่อน<br><span class="mu">ใช้เฉพาะกรณีจำเป็นจริง ต้องระบุเหตุผลในวัตถุประสงค์</span></span></label></div>
   <div class="full"><label class="cb" id="ackBox" style="display:none"><input type="checkbox" id="ack"><span>ขับเอง: ยืนยันว่ามีใบขับขี่ที่ยังไม่หมดอายุ และยอมรับความรับผิดชอบกรณีเกิดอุบัติเหตุจากความประมาท</span></label></div>
   <div class="full"><label class="cb"><input type="checkbox" id="rules" required><span>รับทราบเงื่อนไข: ใช้เพื่อภารกิจราชการเท่านั้น ห้ามใช้ส่วนตัวหรือบรรทุกสิ่งผิดกฎหมาย ปฏิบัติตามกฎจราจร และต้องบันทึกเลขไมล์ตอนรับ-คืนรถ</span></label><div class="mu" id="leadN" style="margin-top:6px"></div></div>
-  <div class="full acts"><button id="go" type="button">ส่งคำขอใช้รถ</button><button class="s" type="button" data-a="cx">ยกเลิก</button></div>
+  <div class="full err dm" role="alert"></div><div class="full acts"><button id="go" type="button">ส่งคำขอใช้รถ</button><button class="s" type="button" data-a="cx">ยกเลิก</button></div>
 </form></dialog>
 <dialog id="dlgTrip"><form id="tf" class="g" onsubmit="return false">
   <div class="full"><h2 id="tTtl"></h2><div class="mu" id="tSub"></div></div>
@@ -207,7 +211,7 @@ dialog::backdrop{background:rgba(10,25,18,.5)}
   <div class="tRet"><label for="tC1">ค่าน้ำมัน (บาท)</label><input id="tC1" type="number" min="0" inputmode="decimal" placeholder="0"></div>
   <div class="tRet"><label for="tC2">ค่าทางด่วน (บาท)</label><input id="tC2" type="number" min="0" inputmode="decimal" placeholder="0"></div>
   <div class="full"><label for="tNote" id="tNoteL">หมายเหตุ</label><textarea id="tNote" rows="2"></textarea></div>
-  <div class="full acts"><button id="tGo" type="button">บันทึก</button><button class="s" type="button" data-a="cx">ยกเลิก</button></div>
+  <div class="full err dm" role="alert"></div><div class="full acts"><button id="tGo" type="button">บันทึก</button><button class="s" type="button" data-a="cx">ยกเลิก</button></div>
 </form></dialog>
 
 <dialog id="dlgMt"><form id="mf" class="g" onsubmit="return false">
@@ -216,9 +220,9 @@ dialog::backdrop{background:rgba(10,25,18,.5)}
   <div><label for="mS">เริ่ม</label><input id="mS" type="datetime-local" required></div>
   <div><label for="mE">สิ้นสุด</label><input id="mE" type="datetime-local" required></div>
   <div class="full"><label for="mN">รายละเอียด</label><input id="mN" placeholder="เช่น เช็กระยะ 40,000 กม." required></div>
-  <div class="full acts"><button id="mGo" type="button">บันทึก</button><button class="s" type="button" data-a="cx">ยกเลิก</button></div>
+  <div class="full err dm" role="alert"></div><div class="full acts"><button id="mGo" type="button">บันทึก</button><button class="s" type="button" data-a="cx">ยกเลิก</button></div>
 </form></dialog>
-<div id="msg" role="status"></div>
+<div id="msg" role="status" popover="manual"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -231,17 +235,15 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const LEAD_H=24; // ต้องขอล่วงหน้าอย่างน้อย (ชั่วโมง) ยกเว้นกรณีเร่งด่วน — ตั้งเป็น 0 เพื่อปิดเงื่อนไข
 const MT=['ภารกิจสำคัญ (พบผู้บริหาร/หน่วยงานภายนอก)','ประสานงานทั่วไป','ประชุม/อบรม/สัมมนา','ส่งเอกสาร'];
 const V=[
- {id:'v1',n:'Toyota Fortuner',p:'กข 1234',s:7,t:'รถ SUV'},
- {id:'v2',n:'Toyota Commuter',p:'นข 5678',s:12,t:'รถตู้'},
- {id:'v3',n:'Toyota Hilux Revo',p:'1กค 9012',s:4,t:'รถกระบะ'},
- {id:'v4',n:'Honda City',p:'ฮก 3456',s:4,t:'รถเก๋ง'},
- {id:'v5',n:'Toyota Commuter',p:'นข 5679',s:12,t:'รถตู้'},
- {id:'v6',n:'Toyota Hilux Revo',p:'1กค 9013',s:4,t:'รถกระบะ'},
- {id:'v7',n:'Toyota Camry',p:'ฮก 3457',s:4,t:'รถเก๋ง'}];
+ {id:'pk1',n:'รถกระบะ',p:'กข 7064 บึงกาฬ',s:4,t:'รถกระบะ'},
+ {id:'wt1',n:'รถบรรทุกน้ำ',p:'',s:3,t:'รถบรรทุกน้ำ'}];
+const vl=v=>v.p?v.n+' · '+v.p:v.n;
+const vn=v=>v.p?v.n+' ('+v.p+')':v.n;
 const ICP={
  'รถเก๋ง':'<path d="M4.5 15.5H3v-3c0-.7.5-1.3 1.2-1.5L7.5 10l1.8-2.8c.2-.4.6-.7 1.1-.7h3.2c.5 0 .9.3 1.1.7L16.5 10l3.3 1c.7.2 1.2.8 1.2 1.5v3h-1.5M8.5 15.5h7M7.5 10h9"/><circle cx="6.5" cy="15.5" r="2"/><circle cx="17.5" cy="15.5" r="2"/>',
  'รถ SUV':'<path d="M4.5 16H3v-4.5c0-.6.4-1.1 1-1.3l2-.7 1.5-3h9l1.5 3 2 .7c.6.2 1 .7 1 1.3V16h-1.5M8.5 16h7M6 9.5h12"/><circle cx="6.5" cy="16" r="2"/><circle cx="17.5" cy="16" r="2"/>',
  'รถตู้':'<path d="M4.5 16H3V8.5C3 7.7 3.7 7 4.5 7H15c.5 0 1 .3 1.3.7l3.5 4.8c.7.4 1.2 1 1.2 1.7V16h-1.5M8.5 16h7M3 11.5h13.5M10 7v4.5"/><circle cx="6.5" cy="16" r="2"/><circle cx="17.5" cy="16" r="2"/>',
+ 'รถบรรทุกน้ำ':'<path d="M6 7.5h5a3 3 0 0 1 0 6H6a3 3 0 0 1 0-6zM14.5 9.5h3.2l2.8 3.5V16h-1M14.5 9.5V16M3 16h1.5M8.5 16h1M12.5 16h2"/><circle cx="6.5" cy="16" r="2"/><circle cx="17.5" cy="16" r="2"/>',
  'รถกระบะ':'<path d="M4.5 16H3v-3c0-.6.4-1.1 1-1.2L7 11l1.8-3.2c.2-.3.6-.5 1-.5H13l1.5 3.7H21V16h-1.5M8.5 16h7M14.5 11v5"/><circle cx="6.5" cy="16" r="2"/><circle cx="17.5" cy="16" r="2"/>'};
 const icon=t=>`<g transform="translate(12 12)" fill="none" stroke="var(--tx)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="fill:none">${ICP[t]||ICP['รถเก๋ง']}</g>`;
 // วันหยุดราชการที่ตรงวันที่ทุกปี (เดือน-วัน) — เพิ่มวันหยุดอื่นได้ที่นี่
@@ -264,15 +266,30 @@ let authS='init',auth=null,unsubs=[],lmode='in',askedReg=false;
 let db=null,uid=null,admin=false,canW=true,mL=false,mem={},roles={},rows=[],tab='list',tm,lt,sel=today(),cm=new Date();
 cm.setDate(1);
 const M=()=>mem[uid];
-const canAp=()=>admin||!!(roles[uid]&&roles[uid].role==='approver');
+const RL=()=>{const r=roles[uid]&&roles[uid].role;return r==='approver'?'mayor':(r||'')};
+const isHead=()=>RL()==='head',isMayor=()=>RL()==='mayor';
+const canAp=()=>admin||isHead()||isMayor();          // ผู้มีสิทธิ์พิจารณา (หัวหน้า/นายก/แอดมิน)
+const canFinal=()=>admin||isMayor();                  // นายก/แอดมิน: ยกเลิก/บันทึกรับ-คืนรถแทนผู้อื่น
+const stepOf=r=>r.step||'head';                       // ขั้นตอนของคำขอที่รอดำเนินการ: head = รอหัวหน้า, mayor = รอนายก
+const canAct=r=>r.status==='รอดำเนินการ'&&(admin||(stepOf(r)==='head'?(isHead()&&!!roles[uid].dept&&roles[uid].dept===r.dept):isMayor()));
+const roleName=()=>admin?'ผู้ดูแลระบบ':isMayor()?'นายก':isHead()?'หัวหน้า'+(roles[uid].dept?' · '+esc(roles[uid].dept):''):'ผู้ใช้งาน';
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj({code:'timeout'}),ms||15000))]);
+const emsg=(x,d)=>{const c=(x&&x.code)||'';return /permission/.test(c)?'ไม่มีสิทธิ์บันทึกข้อมูล (ตรวจว่าลงทะเบียนข้อมูลผู้ใช้แล้ว และผู้ดูแลระบบอัปเดต Firestore Rules แล้ว)':(c==='timeout'||c==='unavailable')?'ยังเชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่':d+(c?' ('+c+')':'')};
+let newRef=null,newData=null;
 const canSend=()=>!!(db&&uid&&M()&&canW);
 const nextDay=d=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+1);return ds(x)+'T00:00'};
-function msg(t,ms){$('msg').textContent=t;clearTimeout(tm);if(ms)tm=setTimeout(()=>{$('msg').textContent=''},ms)}
+function msg(t,ms){
+  $('msg').textContent=t;
+  document.querySelectorAll('dialog[open] .dm').forEach(e=>{e.textContent=t});
+  try{t?$('msg').showPopover():$('msg').hidePopover()}catch(x){}
+  clearTimeout(tm);if(t)tm=setTimeout(()=>msg(''),ms||6000);
+}
+document.addEventListener('close',()=>document.querySelectorAll('.dm').forEach(e=>{e.textContent=''}),true);
 function freeOn(d,t){const s=d+'T00:00',e=nextDay(d);return V.filter(v=>(!t||v.t===t)&&!rows.some(r=>r.vid===v.id&&act(r)&&r.start<e&&r.end>s)).length}
 
 function head(){
   const m=M();let h='';
-  if(m)h=`<span><b>${esc(m.name)}</b><br><span class="b ${canAp()?'ok':'gy'}">${admin?'ผู้ดูแลระบบ':canAp()?'ผู้อนุมัติ':'ผู้ใช้งาน'}</span>${m.want&&!canAp()?' <span class="b wn">รอยืนยันสิทธิ์</span>':''}</span><button data-a="new"${canSend()?'':' disabled'}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ขอใช้รถ</button>`;
+  if(m)h=`<span><b>${esc(m.name)}</b><br><span class="b ${canAp()?'ok':'gy'}">${roleName()}</span>${m.want&&!canAp()?' <span class="b wn">รอยืนยันสิทธิ์</span>':''}</span><button data-a="new"${canSend()?'':' disabled'}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ขอใช้รถ</button>`;
   else if(db&&uid)h='<button data-a="reg">ลงทะเบียนข้อมูลผู้ใช้</button>';
   if(uid)h+='<button class="s" data-a="logout">ออกจากระบบ</button>';
   $('me').innerHTML=h;
@@ -318,14 +335,14 @@ function slots(){
     const fw=free(iv);
     const txt=sel<t?'วันที่ผ่านมาแล้ว':!fw.length?'ไม่ว่างแล้ว':fw.length===1&&fw[0][0]===0&&fw[0][1]===1440?'ว่างทั้งวัน':'ว่าง '+fw.map(w=>hm(w[0])+'–'+hm(w[1])).join(', ');
     const c=sel<t?'mu':fw.length?'c-ok':'c-no';
-    return `<div class="it"><div class="row"><b>${v.n} · ${v.p}</b><span class="mu">${v.t} · ${v.s} ที่นั่ง</span></div><div class="bar">${iv.map(x=>`<i class="k-${x.k}" style="left:${(x.s/14.4).toFixed(2)}%;width:${((x.e-x.s)/14.4).toFixed(2)}%"></i>`).join('')}</div><div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div class="${c}" style="font-weight:600;margin-top:4px">${txt}</div></div>`;
+    return `<div class="it"><div class="row"><b>${vl(v)}</b><span class="mu">${v.t} · ${v.s} ที่นั่ง</span></div><div class="bar">${iv.map(x=>`<i class="k-${x.k}" style="left:${(x.s/14.4).toFixed(2)}%;width:${((x.e-x.s)/14.4).toFixed(2)}%"></i>`).join('')}</div><div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div class="${c}" style="font-weight:600;margin-top:4px">${txt}</div></div>`;
   }).join('');
 }
 function opts(){
   const s=$('start').value,e=$('end').value,cur=$('vid').value,ok=s&&e&&s<e;
   $('vid').innerHTML='<option value="">— เลือกรถ —</option>'+V.map(v=>{
     const c=ok&&clash(v.id,s,e);
-    return `<option value="${v.id}"${c?' disabled':''}>${v.n} · ${v.t} (${v.s} ที่นั่ง)${c?' – ไม่ว่างในช่วงนี้':''}</option>`}).join('');
+    return `<option value="${v.id}"${c?' disabled':''}>${vl(v)} (${v.s} ที่นั่ง)${c?' – ไม่ว่างในช่วงนี้':''}</option>`}).join('');
   $('vid').value=cur&&!(ok&&clash(cur,s,e))?cur:'';
 }
 const btn=(r,t,st)=>`<button class="s" data-id="${esc(r.id)}" data-st="${st||t}">${t}</button>`;
@@ -335,24 +352,26 @@ const nf=n=>(+n||0).toLocaleString('th-TH');
 function card(r){
   const mine=uid&&r.uid===uid;let b='';
   if(r.status==='ซ่อมบำรุง'){
-    if(canAp()&&act(r))b=btn(r,'ยกเลิกรายการ','ยกเลิก');
+    if(canFinal()&&act(r))b=btn(r,'ยกเลิกรายการ','ยกเลิก');
     return `<div class="it"><div class="row"><b>${esc(r.vname)}</b><span class="b gy">ซ่อมบำรุง</span></div><div class="mu">${fd(r.start)} – ${fd(r.end)}</div><div>${esc(r.purpose)}</div>${b?`<div class="acts">${b}</div>`:''}</div>`;
   }
-  if(canAp()&&r.status==='รอดำเนินการ')b+=btn(r,'อนุมัติ')+btn(r,'ไม่อนุมัติ');
-  if(r.status==='อนุมัติ'&&(mine||canAp())){
+  if(canAct(r))b+=(stepOf(r)==='head'?btn(r,'เห็นชอบ ส่งต่อนายก','fwd'):btn(r,'อนุมัติ'))+btn(r,'ไม่อนุมัติ');
+  if(r.status==='อนุมัติ'&&(mine||canFinal())){
     if(!r.out)b+=`<button class="s" data-a="out" data-bid="${esc(r.id)}">บันทึกรับรถ</button>`;
     else if(!r.ret)b+=`<button class="s" data-a="ret" data-bid="${esc(r.id)}">บันทึกคืนรถ</button>`;
   }
-  if((canAp()||(mine&&!r.out))&&act(r)&&!r.ret)b+=btn(r,'ยกเลิกคำขอ','ยกเลิก');
+  if((canFinal()||(mine&&!r.out))&&act(r)&&!r.ret)b+=btn(r,'ยกเลิกคำขอ','ยกเลิก');
+  const flow=r.status==='รอดำเนินการ'?`<div class="mu">${stepOf(r)==='head'?'ขั้นตอน: รอหัวหน้า ('+esc(r.dept)+') เห็นชอบ → ส่งต่อนายก':'หัวหน้าเห็นชอบแล้ว'+(r.headBy?' ('+esc(r.headBy)+')':'')+' · รอนายกอนุมัติ'}</div>`:(r.headBy&&r.status!=='ยกเลิก'?`<div class="mu">หัวหน้าเห็นชอบ: ${esc(r.headBy)}</div>`:'');
+  const lab=r.status==='รอดำเนินการ'?(stepOf(r)==='head'?'รอหัวหน้า':'รอนายก'):r.status;
   const tb=r.status==='อนุมัติ'?(r.ret?' <span class="b ok">คืนรถแล้ว</span>':r.out?' <span class="b am">อยู่ระหว่างใช้งาน</span>':''):'';
   const trip=(r.out?`<div class="mu">รับรถ ${fd(r.out.at)} · ไมล์ ${nf(r.out.odo)}${r.out.okFuel&&r.out.okTyre&&r.out.okBody?' · ตรวจสภาพครบ':''}${r.out.note?' · '+esc(r.out.note):''}</div>`:'')+
     (r.ret?`<div class="mu">คืนรถ ${fd(r.ret.at)} · ไมล์ ${nf(r.ret.odo)} · ระยะทาง ${nf(km(r))} กม. · ค่าใช้จ่าย ${nf(cost(r))} บาท${r.ret.note?' · '+esc(r.ret.note):''}</div>`:'');
   const rate=r.ret&&mine?(r.rate?`<div class="mu">ความพึงพอใจของคุณ: ${r.rate}/5</div>`:`<div class="rate"><span class="mu">ให้คะแนนความพึงพอใจ</span>${[1,2,3,4,5].map(n=>`<button class="s" data-a="rate" data-bid="${esc(r.id)}" data-v="${n}">${n}</button>`).join('')}</div>`):(r.rate&&canAp()?`<div class="mu">ความพึงพอใจ: ${r.rate}/5</div>`:'');
-  return `<div class="it"><div class="row"><b>${esc(r.vname)}${r.urgent?' <span class="b no">เร่งด่วน</span>':''}</b><span><span class="b ${ST[r.status]||'gy'}">${esc(r.status)}</span>${tb}</span></div>
+  return `<div class="it"><div class="row"><b>${esc(r.vname)}${r.urgent?' <span class="b no">เร่งด่วน</span>':''}</b><span><span class="b ${ST[r.status]||'gy'}">${esc(lab)}</span>${tb}</span></div>
   <div class="mu">${fd(r.start)} – ${fd(r.end)}${r.mtype?' · '+esc(r.mtype):''}</div>
   <div>${esc(r.dest)} · ${esc(r.purpose)}</div>
   <div class="mu">ผู้ขอ: ${esc(r.name)} (${esc(r.dept)}) · โทร ${esc(r.phone)} · ${esc(r.pax)} คน · ${esc(r.drv)}</div>
-  ${r.by?`<div class="mu">${esc(r.status)}โดย ${esc(r.by)}</div>`:''}${trip}${rate}
+  ${flow}${r.by?`<div class="mu">${esc(r.status)}โดย ${esc(r.by)}</div>`:''}${trip}${rate}
   ${b?`<div class="acts">${b}</div>`:''}</div>`;
 }
 function lists(){
@@ -360,21 +379,24 @@ function lists(){
   $('flt').options[0].textContent='วันที่เลือก ('+fs(sel)+')';
   const a=rows.filter(r=>m==='all'||(m==='mine'?r.uid===uid:m==='up'?r.end>=n&&r.status!=='ยกเลิก':r.status!=='ยกเลิก'&&r.start<a1&&r.end>a0));
   $('list').innerHTML=a.length?a.map(card).join(''):'<div class="it mu">ไม่มีรายการ</div>';
-  const p=rows.filter(r=>r.status==='รอดำเนินการ').sort((x,y)=>(!!y.urgent-!!x.urgent)||(MT.indexOf(x.mtype)<0?9:MT.indexOf(x.mtype))-(MT.indexOf(y.mtype)<0?9:MT.indexOf(y.mtype))||(x.start>y.start?1:-1));
-  $('appr').innerHTML=p.length?p.map(card).join(''):'<div class="it mu">ไม่มีคำขอที่รออนุมัติ</div>';
+  const p=rows.filter(r=>canAct(r)).sort((x,y)=>(!!y.urgent-!!x.urgent)||(MT.indexOf(x.mtype)<0?9:MT.indexOf(x.mtype))-(MT.indexOf(y.mtype)<0?9:MT.indexOf(y.mtype))||(x.start>y.start?1:-1));
+  $('appr').innerHTML=p.length?p.map(card).join(''):'<div class="it mu">ไม่มีคำขอที่รอพิจารณา</div>';
 }
 function members(){
   if(!admin)return;
   const a=Object.entries(mem).sort((x,y)=>(y[1].at||'')>(x[1].at||'')?1:-1);
+  const WN={head:'ขอสิทธิ์หัวหน้า',mayor:'ขอสิทธิ์นายก'};
   $('mem').innerHTML=a.length?a.map(([id,m])=>{
-    const ap=!!(roles[id]&&roles[id].role==='approver');
-    return `<div class="it"><div class="row"><b>${esc(m.name)}</b><span><span class="b ${ap?'ok':'gy'}">${ap?'ผู้อนุมัติ':'ผู้ใช้งาน'}</span>${m.want&&!ap?' <span class="b wn">ขอสิทธิ์ผู้อนุมัติ</span>':''}</span></div>
+    const ro=roles[id]&&roles[id].role,rl=ro==='approver'?'mayor':(ro||'');
+    const bd=rl==='mayor'?'<span class="b ok">นายก</span>':rl==='head'?'<span class="b ok">หัวหน้า'+(roles[id].dept?' · '+esc(roles[id].dept):'')+'</span>':'<span class="b gy">ผู้ใช้งาน</span>';
+    const wn=m.want&&!rl?' <span class="b wn">'+(WN[m.want]||'ขอสิทธิ์ผู้อนุมัติ')+'</span>':'';
+    return `<div class="it"><div class="row"><b>${esc(m.name)}</b><span>${bd}${wn}</span></div>
     <div class="mu">${esc(m.pos)} · ${esc(m.dept)} · โทร ${esc(m.phone)}</div>
-    <div class="acts"><button class="s" data-rid="${esc(id)}" data-set="${ap?0:1}">${ap?'ถอดสิทธิ์ผู้อนุมัติ':'ตั้งเป็นผู้อนุมัติ'}</button></div></div>`}).join(''):'<div class="it mu">ยังไม่มีสมาชิก</div>';
+    <div class="acts">${rl!=='head'?`<button class="s" data-rid="${esc(id)}" data-set="head">ตั้งเป็นหัวหน้า</button>`:''}${rl!=='mayor'?`<button class="s" data-rid="${esc(id)}" data-set="mayor">ตั้งเป็นนายก</button>`:''}${rl?`<button class="s" data-rid="${esc(id)}" data-set="0">ถอดสิทธิ์</button>`:''}</div></div>`}).join(''):'<div class="it mu">ยังไม่มีสมาชิก</div>';
 }
 function tabs(){
   const T=[['list','คำขอใช้รถ']];
-  if(canAp())T.push(['appr','รออนุมัติ ('+rows.filter(r=>r.status==='รอดำเนินการ').length+')']);
+  if(canAp())T.push(['appr','รอพิจารณา ('+rows.filter(canAct).length+')']);
   if(canAp())T.push(['rep','รายงาน']);
   if(admin){T.push(['mem','สมาชิก']);T.push(['mt','ซ่อมบำรุง'])}
   if(!T.some(x=>x[0]===tab))tab='list';
@@ -396,13 +418,13 @@ function report(){
   const rt=a.filter(r=>r.rate),avg=rt.length?(rt.reduce((s,r)=>s+r.rate,0)/rt.length).toFixed(1):'-';
   const T=(h,rs)=>`<div class="tblw"><table class="tbl"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rs.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
   const DN={tax:'ภาษี',act:'พ.ร.บ.',ins:'ประกันภัย'},al=[];
-  V.forEach(v=>v.ex&&Object.keys(DN).forEach(k=>{if(!v.ex[k])return;const d=Math.round((new Date(v.ex[k]+'T00:00')-new Date(today()+'T00:00'))/864e5);if(d<=30)al.push(`<div class="note" style="margin-bottom:6px">${esc(v.n)} (${esc(v.p)}) · ${DN[k]} ${d<0?'หมดอายุแล้ว':'จะหมดอายุใน '+d+' วัน'} (${fs(v.ex[k])})</div>`)}));
+  V.forEach(v=>v.ex&&Object.keys(DN).forEach(k=>{if(!v.ex[k])return;const d=Math.round((new Date(v.ex[k]+'T00:00')-new Date(today()+'T00:00'))/864e5);if(d<=30)al.push(`<div class="note" style="margin-bottom:6px">${esc(vl(v))} · ${DN[k]} ${d<0?'หมดอายุแล้ว':'จะหมดอายุใน '+d+' วัน'} (${fs(v.ex[k])})</div>`)}));
   const hasEx=V.some(v=>v.ex);
   $('rep').innerHTML=`<div class="row"><h2>สรุปประจำเดือน ${MTH(cm)}</h2><button class="s" data-a="csv"${a.length?'':' disabled'}>ดาวน์โหลด CSV</button></div>
   <div class="mu">นับเฉพาะคำขอที่อนุมัติแล้ว · เปลี่ยนเดือนได้ที่ปฏิทินด้านบน</div>
   <div class="kpis"><div class="kpi"><b>${a.length}</b><span>เที่ยวทั้งหมด</span></div><div class="kpi"><b>${nf(a.reduce((s,r)=>s+km(r),0))}</b><span>กม. (ที่บันทึกไมล์)</span></div><div class="kpi"><b>${nf(a.reduce((s,r)=>s+cost(r),0))}</b><span>บาท (น้ำมัน+ทางด่วน)</span></div><div class="kpi"><b>${a.filter(r=>r.urgent).length}</b><span>เที่ยวเร่งด่วน</span></div><div class="kpi"><b>${avg}</b><span>ความพึงพอใจเฉลี่ย (5)</span></div></div>
   <h3>แยกตามหน่วยงาน</h3>${Object.keys(dept).length?T(['หน่วยงาน','เที่ยว','กม.','บาท'],Object.entries(dept).sort((x,y)=>y[1].n-x[1].n).map(([k,d])=>[esc(k),d.n,nf(d.km),nf(d.c)])):'<div class="mu">ยังไม่มีข้อมูลในเดือนนี้</div>'}
-  <h3>การใช้งานรถแต่ละคัน</h3>${T(['รถ','เที่ยว','ชม.ที่จอง','กม.','บาท'],veh.map(x=>[esc(x.v.n)+' · '+esc(x.v.p),x.n,nf(Math.round(x.h)),nf(x.km),nf(x.c)]))}
+  <h3>การใช้งานรถแต่ละคัน</h3>${T(['รถ','เที่ยว','ชม.ที่จอง','กม.','บาท'],veh.map(x=>[esc(vl(x.v)),x.n,nf(Math.round(x.h)),nf(x.km),nf(x.c)]))}
   <h3>เอกสารรถใกล้หมดอายุ</h3>${al.length?al.join(''):`<div class="mu">${hasEx?'ไม่มีรายการที่จะหมดอายุภายใน 30 วัน':'ยังไม่ได้ระบุวันหมดอายุ (ภาษี/พ.ร.บ./ประกัน) ของรถ'}</div>`}`;
 }
 function csv(){
@@ -429,7 +451,7 @@ async function rate(id,v){
   try{await db.doc('bookings/'+id).update({rate:v});msg('ขอบคุณสำหรับคะแนน',3000)}catch(x){msg('บันทึกไม่สำเร็จ กรุณาลองใหม่',4000)}
 }
 function openMt(){
-  $('mVid').innerHTML='<option value="">— เลือกรถ —</option>'+V.map(v=>`<option value="${v.id}">${v.n} · ${v.p}</option>`).join('');
+  $('mVid').innerHTML='<option value="">— เลือกรถ —</option>'+V.map(v=>`<option value="${v.id}">${vl(v)}</option>`).join('');
   const d=today();$('mS').value=d+'T08:30';$('mE').value=d+'T16:30';$('mN').value='';$('dlgMt').showModal();
 }
 function carpool(){
@@ -442,9 +464,13 @@ function carpool(){
 function syncForm(){
   $('ackBox').style.display=$('drv').value==='ขับเอง'?'flex':'none';
   $('leadN').textContent=LEAD_H?'ต้องขอล่วงหน้าอย่างน้อย '+LEAD_H+' ชั่วโมง ยกเว้นกรณีเร่งด่วน/ฉุกเฉิน':'';
+  const mm=M(),skip=isHead()||isMayor()||admin;
+  $('flowN').textContent=skip?'คำขอนี้จะส่งถึงนายกเพื่ออนุมัติโดยตรง (ท่านมีสิทธิ์หัวหน้า/นายก)':'ขั้นตอน: ส่งคำขอ → หัวหน้า'+(mm&&mm.dept?' ('+mm.dept+')':'')+' เห็นชอบ → นายกอนุมัติ';
   carpool();
 }
 $('mtype').innerHTML=MT.map(t=>`<option>${t}</option>`).join('');
+const DEPTS=['สำนักปลัด','กองคลัง','กองช่าง','กองการศึกษา ศาสนาและวัฒนธรรม','กองสาธารณสุขและสิ่งแวดล้อม','กองสวัสดิการสังคม','หน่วยตรวจสอบภายใน'];
+['sd','rd'].forEach(i=>{$(i).innerHTML='<option value="">เลือกกอง / ส่วน / ฝ่าย</option>'+DEPTS.map(d=>`<option>${d}</option>`).join('')});
 function render(){
   const inn=authS==='in';
   $('load').classList.toggle('hide',!(authS==='init'||(inn&&!mL)));
@@ -461,7 +487,7 @@ function render(){
 function openNew(){
   const t=today(),d=sel<t?t:sel,n=nowS();
   const s=d+'T08:30'>n?d+'T08:30':n,e=d+'T16:30'>s?d+'T16:30':d+'T23:59';
-  $('start').value=s;$('end').value=e;opts();syncForm();$('dlgNew').showModal();
+  newRef=null;newData=null;$('start').value=s;$('end').value=e;opts();syncForm();$('dlgNew').showModal();
 }
 
 $('flt').addEventListener('change',lists);
@@ -490,24 +516,34 @@ document.addEventListener('click',async e=>{
   const tb=t.closest('button[data-t]');if(tb){tab=tb.dataset.t;tabs();return}
   const b=t.closest('button[data-id],button[data-rid]');if(!b||!db)return;b.disabled=true;
   try{
-    if(b.dataset.id)await db.doc('bookings/'+b.dataset.id).update({status:b.dataset.st,by:M()?M().name:'',decidedAt:new Date().toISOString()});
-    else{const d=db.doc('roles/'+b.dataset.rid);if(b.dataset.set==='1')await d.set({role:'approver',at:new Date().toISOString()});else await d.delete()}
-  }catch(x){b.disabled=false;msg('บันทึกไม่สำเร็จ กรุณาลองใหม่',5000)}
+    if(b.dataset.id){
+      const r=rows.find(x=>x.id===b.dataset.id),st=b.dataset.st,nm=M()?M().name:'',now=new Date().toISOString();
+      if(['fwd','อนุมัติ','ไม่อนุมัติ'].includes(st)&&!(r&&canAct(r))){b.disabled=false;return msg('คำขอนี้ถูกดำเนินการไปแล้ว หรือคุณไม่มีสิทธิ์ในขั้นตอนนี้',5000)}
+      if(st==='fwd')await tmo(db.doc('bookings/'+r.id).update({step:'mayor',headBy:nm,headAt:now}));
+      else if(st==='อนุมัติ'&&stepOf(r)!=='mayor'){b.disabled=false;return msg('ต้องให้หัวหน้าเห็นชอบและส่งต่อนายกก่อน',5000)}
+      else await tmo(db.doc('bookings/'+b.dataset.id).update({status:st,by:nm,decidedAt:now}));
+      if(st==='fwd')msg('ส่งต่อให้นายกพิจารณาแล้ว',4000);
+    }else{
+      const d=db.doc('roles/'+b.dataset.rid),k=b.dataset.set,now=new Date().toISOString();
+      if(k==='head')await tmo(d.set({role:'head',dept:(mem[b.dataset.rid]||{}).dept||'',at:now}));
+      else if(k==='mayor')await tmo(d.set({role:'mayor',at:now}));
+      else await tmo(d.delete());
+    }
+  }catch(x){b.disabled=false;msg(emsg(x,'บันทึกไม่สำเร็จ กรุณาลองใหม่'),6000)}
 });
 
-$('rf').addEventListener('change',e=>{if(e.target.name==='acct')$('apN').style.display=e.target.value==='approver'&&!admin?'block':'none'});
+$('rf').addEventListener('change',e=>{if(e.target.name==='acct')$('apN').style.display=e.target.value!=='user'&&!admin?'block':'none'});
 $('rf').addEventListener('input',e=>{const w=e.target.closest('.inp');if(w)w.classList.remove('bad');if(e.target.id==='rt')$('rtE').textContent=''});
 $('regGo').onclick=async()=>{
   const f=$('rf');
   let okf=true;['rn','rp','rd','rt'].forEach(i=>{const v=$(i).value.trim(),bad=!v;$(i).closest('.inp').classList.toggle('bad',bad);if(bad)okf=false});
   const ph=$('rt').value.replace(/[\s-]/g,'');
   if($('rt').value.trim()&&!/^0\d{8,9}$/.test(ph)){$('rtE').textContent='กรุณากรอกเบอร์โทร 9–10 หลัก ขึ้นต้นด้วย 0';$('rt').closest('.inp').classList.add('bad');okf=false}else $('rtE').textContent='';
-  if(!okf){msg('กรุณากรอกข้อมูลให้ครบถ้วน',3000);const b=f.querySelector('.inp.bad input');if(b)b.focus();return}
-  const m={name:$('rn').value.trim(),pos:$('rp').value.trim(),dept:$('rd').value.trim(),phone:ph,want:f.acct.value==='approver',at:new Date().toISOString()};
+  if(!okf){msg('กรุณากรอกข้อมูลให้ครบถ้วน',3000);const b=f.querySelector('.inp.bad input,.inp.bad select');if(b)b.focus();return}
+  const m={name:$('rn').value.trim(),pos:$('rp').value.trim(),dept:$('rd').value.trim(),phone:ph,want:f.acct.value==='user'?'':f.acct.value,at:new Date().toISOString()};
   $('regGo').disabled=true;
   try{
     await db.doc('members/'+uid).set(m);
-    if(admin)await db.doc('roles/'+uid).set({role:'approver',at:m.at});
     $('dlgReg').close();msg('สมัครใช้งานเรียบร้อย',4000);
   }catch(x){msg(x&&/permission/.test(x.code||'')?'ไม่มีสิทธิ์บันทึกข้อมูล กรุณาติดต่อผู้ดูแลระบบ':'สมัครไม่สำเร็จ กรุณาลองใหม่')}
   $('regGo').disabled=false;
@@ -522,8 +558,8 @@ $('tGo').onclick=async()=>{
     data={ret:{at,odo,fuel:+$('tC1').value||0,toll:+$('tC2').value||0,note,by:M().name}};
   }
   $('tGo').disabled=true;
-  try{await db.doc('bookings/'+tripId).update(data);$('dlgTrip').close();msg(tripK==='out'?'บันทึกการรับรถแล้ว':'บันทึกการคืนรถแล้ว',4000)}
-  catch(x){msg('บันทึกไม่สำเร็จ กรุณาลองใหม่',5000)}
+  try{await tmo(db.doc('bookings/'+tripId).update(data));$('dlgTrip').close();msg(tripK==='out'?'บันทึกการรับรถแล้ว':'บันทึกการคืนรถแล้ว',4000)}
+  catch(x){msg(emsg(x,'บันทึกไม่สำเร็จ กรุณาลองใหม่'),6000)}
   $('tGo').disabled=false;
 };
 $('mGo').onclick=async()=>{
@@ -534,36 +570,44 @@ $('mGo').onclick=async()=>{
   if(clash(v.id,s,e))return msg('ช่วงนี้มีคำขอใช้รถอยู่แล้ว กรุณายกเลิกหรือเลื่อนคำขอก่อน',6000);
   $('mGo').disabled=true;
   try{
-    await db.collection('bookings').add({name:m.name,dept:m.dept,phone:m.phone,pax:0,drv:'-',dest:'-',purpose:$('mN').value.trim(),start:s,end:e,vid:v.id,vname:v.n+' ('+v.p+')',status:'ซ่อมบำรุง',uid,createdAt:new Date().toISOString()});
+    await db.collection('bookings').add({name:m.name,dept:m.dept,phone:m.phone,pax:0,drv:'-',dest:'-',purpose:$('mN').value.trim(),start:s,end:e,vid:v.id,vname:vn(v),status:'ซ่อมบำรุง',uid,createdAt:new Date().toISOString()});
     $('dlgMt').close();msg('บันทึกช่วงซ่อมบำรุงแล้ว',4000);
   }catch(x){msg('บันทึกไม่สำเร็จ กรุณาลองใหม่',5000)}
   $('mGo').disabled=false;
 };
 
 $('go').onclick=async()=>{
-  const f=$('f'),m=M();if(!m||!f.reportValidity())return;
+  const f=$('f'),m=M();if(!m)return msg('ยังไม่ได้ลงทะเบียนข้อมูลผู้ใช้');if(!f.reportValidity())return msg('กรุณากรอกข้อมูลให้ครบถ้วน และติ๊กรับทราบเงื่อนไข');
   const v=V.find(x=>x.id===$('vid').value),s=$('start').value,e=$('end').value,pax=+$('pax').value;
   if(!v)return msg('กรุณาเลือกรถ');
   if(s.slice(0,10)<today())return msg('ไม่สามารถขอใช้รถย้อนหลังได้');
   if(e<=s)return msg('เวลาคืนรถต้องหลังเวลาเริ่มใช้รถ');
-  const urgent=$('urg').checked;
+  const urgent=$('urg').checked,skip=isHead()||isMayor()||admin;
   if(!urgent&&LEAD_H&&new Date(s).getTime()-Date.now()<LEAD_H*36e5)return msg('ต้องขอล่วงหน้าอย่างน้อย '+LEAD_H+' ชั่วโมง หรือเลือก "เร่งด่วน/ฉุกเฉิน"',6000);
   if($('drv').value==='ขับเอง'&&!$('ack').checked)return msg('กรุณายืนยันเงื่อนไขการขับเอง');
   if(pax>v.s)return msg('จำนวนผู้โดยสารเกินจำนวนที่นั่งของรถคันนี้');
+  const sent=()=>{newRef=null;newData=null;f.reset();syncForm();$('dlgNew').close();msg(skip?'ส่งคำขอเรียบร้อย เสนอนายกเพื่ออนุมัติ':'ส่งคำขอเรียบร้อย ส่งถึงหัวหน้าเพื่อพิจารณา แล้วหัวหน้าจะส่งต่อให้นายก',7000)};
+  if(newRef&&rows.some(r=>r.id===newRef.id))return sent();   // ส่งสำเร็จไปแล้วในครั้งก่อน (เครือข่ายช้า)
   if(clash(v.id,s,e))return msg('รถคันนี้ถูกขอใช้ในช่วงเวลาดังกล่าวแล้ว');
-  $('go').disabled=true;
+  $('go').disabled=true;msg('กำลังส่งคำขอ…',20000);
   try{
-    await db.collection('bookings').add({name:m.name,dept:m.dept,phone:m.phone,pax,drv:$('drv').value,dest:$('dest').value.trim(),purpose:$('purpose').value.trim(),start:s,end:e,vid:v.id,vname:v.n+' ('+v.p+')',status:'รอดำเนินการ',urgent,mtype:$('mtype').value,uid,createdAt:new Date().toISOString()});
-    f.reset();syncForm();$('dlgNew').close();msg('ส่งคำขอเรียบร้อย รอการอนุมัติ',6000);
-  }catch(x){msg(x&&/permission/.test(x.code||'')?'ไม่มีสิทธิ์ส่งคำขอ กรุณาลงทะเบียนข้อมูลผู้ใช้ก่อน':'ส่งคำขอไม่สำเร็จ กรุณาลองใหม่')}
+    if(!newRef){newRef=db.collection('bookings').doc();newData={name:m.name,dept:m.dept,phone:m.phone,pax,drv:$('drv').value,dest:$('dest').value.trim(),purpose:$('purpose').value.trim(),start:s,end:e,vid:v.id,vname:vn(v),status:'รอดำเนินการ',step:skip?'mayor':'head',urgent,mtype:$('mtype').value,uid,createdAt:new Date().toISOString()}}
+    await tmo(newRef.set(newData));
+    sent();
+  }catch(x){
+    if(!x||(x.code!=='timeout'&&x.code!=='unavailable')){newRef=null;newData=null}
+    msg(emsg(x,'ส่งคำขอไม่สำเร็จ กรุณาลองใหม่'),9000);
+  }
   $('go').disabled=false;
 };
 
-const AE={'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/invalid-email':'รูปแบบอีเมลไม่ถูกต้อง','auth/email-already-in-use':'อีเมลนี้มีบัญชีอยู่แล้ว','auth/weak-password':'รหัสผ่านสั้นเกินไป (อย่างน้อย 6 ตัวอักษร)','auth/too-many-requests':'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่','auth/network-request-failed':'เชื่อมต่ออินเทอร์เน็ตไม่ได้','auth/missing-password':'กรุณากรอกรหัสผ่าน'};
+const UDOM='@tbs-user.app';
+const toEm=u=>{u=u.trim();return u.includes('@')?u:u.toLowerCase()+UDOM};  // มี @ = อีเมลจริง (เช่นบัญชีผู้ดูแล)
+const AE={'auth/invalid-credential':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','auth/invalid-email':'รูปแบบชื่อผู้ใช้ไม่ถูกต้อง','auth/email-already-in-use':'ชื่อผู้ใช้นี้ถูกใช้แล้ว กรุณาเลือกชื่ออื่น','auth/weak-password':'รหัสผ่านสั้นเกินไป (อย่างน้อย 6 ตัวอักษร)','auth/too-many-requests':'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่','auth/network-request-failed':'เชื่อมต่ออินเทอร์เน็ตไม่ได้','auth/missing-password':'กรุณากรอกรหัสผ่าน'};
 function setLmode(m){
   lmode=m;$('lE').textContent='';
   $('lT').textContent=m==='in'?'เข้าสู่ระบบ':'สมัครสมาชิก';
-  $('lS').textContent=m==='in'?'ใช้อีเมลและรหัสผ่านของคุณ':'กรอกข้อมูลครั้งเดียว ใช้งานได้ทันที';
+  $('lS').textContent=m==='in'?'ใช้ชื่อผู้ใช้และรหัสผ่านของคุณ':'ตั้งชื่อผู้ใช้ (a-z ตัวเลข . _ - 3–20 ตัว) แล้วกรอกข้อมูลครั้งเดียว';
   $('lGo').textContent=m==='in'?'เข้าสู่ระบบ':'สมัครใช้งาน';
   $('lSw').textContent=m==='in'?'ยังไม่มีบัญชี? สมัครสมาชิก':'มีบัญชีแล้ว? เข้าสู่ระบบ';
   document.querySelectorAll('.lUp').forEach(e=>e.style.display=m==='up'?'':'none');$('lf').classList.toggle('up',m==='up');
@@ -571,7 +615,8 @@ function setLmode(m){
 }
 async function resetPw(){
   const em=$('le').value.trim();
-  if(!em){$('lE').textContent='กรอกอีเมลก่อน แล้วกด "ลืมรหัสผ่าน"';return}
+  if(!em){$('lE').textContent='กรอกชื่อผู้ใช้ก่อน แล้วกด "ลืมรหัสผ่าน"';return}
+  if(!em.includes('@')){$('lE').textContent='บัญชีแบบชื่อผู้ใช้รีเซ็ตรหัสผ่านเองไม่ได้ กรุณาติดต่อผู้ดูแลระบบ';return}
   try{await auth.sendPasswordResetEmail(em);$('lE').textContent='';msg('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว',6000)}
   catch(x){$('lE').textContent=AE[x.code]||'ส่งอีเมลไม่สำเร็จ'}
 }
@@ -581,24 +626,23 @@ $('lGo').onclick=async()=>{
   document.querySelectorAll('#lf .inp.bad').forEach(x=>x.classList.remove('bad'));
   const bad=(i,t)=>{$(i).closest('.inp').classList.add('bad');$('lE').textContent=t;$(i).focus()};
   if(lmode==='in'){
-    if(!em||!pw)return bad(em?'lp':'le','กรุณากรอกอีเมลและรหัสผ่าน');
+    if(!em||!pw)return bad(em?'lp':'le','กรุณากรอกชื่อผู้ใช้และรหัสผ่าน');
     $('lGo').disabled=true;
-    try{await auth.signInWithEmailAndPassword(em,pw)}catch(x){$('lE').textContent=AE[x.code]||'เข้าสู่ระบบไม่สำเร็จ กรุณาลองใหม่'}
+    try{await auth.signInWithEmailAndPassword(toEm(em),pw)}catch(x){$('lE').textContent=AE[x.code]||'เข้าสู่ระบบไม่สำเร็จ กรุณาลองใหม่'}
     $('lGo').disabled=false;return;
   }
   const m={name:$('sn').value.trim(),pos:$('sp').value.trim(),dept:$('sd').value.trim(),phone:$('st').value.replace(/[\s-]/g,'')};
-  if(!em)return bad('le','กรุณากรอกอีเมล');
+  if(!/^[a-zA-Z0-9._-]{3,20}$/.test(em))return bad('le','ชื่อผู้ใช้ต้องเป็น a-z ตัวเลข . _ - ยาว 3–20 ตัวอักษร');
   if(pw.length<6)return bad('lp','รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');
   if(pw!==$('lp2').value)return bad('lp2','รหัสผ่านทั้งสองช่องไม่ตรงกัน');
   if(!m.name)return bad('sn','กรุณากรอกชื่อ-นามสกุล');
   if(!m.pos)return bad('sp','กรุณากรอกตำแหน่ง');
   if(!m.dept)return bad('sd','กรุณากรอกกอง / ส่วน / ฝ่าย');
   if(!/^0\d{8,9}$/.test(m.phone))return bad('st','กรุณากรอกเบอร์โทร 9–10 หลัก ขึ้นต้นด้วย 0');
-  m.want=document.querySelector('input[name=acct2]:checked').value==='approver';m.at=new Date().toISOString();
+  {const a=document.querySelector('input[name=acct2]:checked').value;m.want=a==='user'?'':a}m.at=new Date().toISOString();
   $('lGo').disabled=true;regBusy=true;
   try{
-    const c=await auth.createUserWithEmailAndPassword(em,pw);
-    try{c.user.sendEmailVerification()}catch(x){}
+    const c=await auth.createUserWithEmailAndPassword(toEm(em),pw);m.username=em.toLowerCase();
     try{await firebase.firestore().doc('members/'+c.user.uid).set(m)}catch(x){msg('สร้างบัญชีแล้ว แต่บันทึกข้อมูลผู้ใช้ไม่สำเร็จ กรุณากรอกอีกครั้ง',6000)}
     regBusy=false;render();msg('สมัครใช้งานเรียบร้อย',5000);
   }catch(x){regBusy=false;$('lE').textContent=AE[x.code]||'สมัครไม่สำเร็จ กรุณาลองใหม่'}
