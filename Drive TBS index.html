@@ -520,8 +520,11 @@ document.addEventListener('click',async e=>{
     if(b.dataset.id){
       const r=rows.find(x=>x.id===b.dataset.id),st=b.dataset.st,nm=M()?M().name:'',now=new Date().toISOString();
       if(['fwd','อนุมัติ','ไม่อนุมัติ'].includes(st)&&!(r&&canAct(r))){b.disabled=false;return msg('คำขอนี้ถูกดำเนินการไปแล้ว หรือคุณไม่มีสิทธิ์ในขั้นตอนนี้',5000)}
+      if(st==='ยกเลิก'&&!confirm('ยืนยันยกเลิกคำขอนี้?')){b.disabled=false;return}
+      if(st==='ยกเลิก'&&!(r&&act(r)&&!r.ret&&(canFinal()||(r.uid===uid&&!r.out)))){b.disabled=false;return msg('ไม่สามารถยกเลิกคำขอนี้ได้ (อาจรับรถไปแล้วหรือถูกดำเนินการแล้ว)',5000)}
       if(st==='fwd')await tmo(db.doc('bookings/'+r.id).update({step:'mayor',headBy:nm,headAt:now}));
       else if(st==='อนุมัติ'&&stepOf(r)!=='mayor'&&!(admin||isMayor())){b.disabled=false;return msg('ต้องให้หัวหน้าเห็นชอบและส่งต่อนายกก่อน',5000)}
+      else if(st==='ยกเลิก'){await tmo(db.doc('bookings/'+b.dataset.id).update({status:'ยกเลิก',by:nm,decidedAt:now}));msg('ยกเลิกคำขอเรียบร้อย',4000)}
       else await tmo(db.doc('bookings/'+b.dataset.id).update({status:st,by:nm,decidedAt:now}));
       if(st==='fwd')msg('ส่งต่อให้นายกพิจารณาแล้ว',4000);
     }else{
